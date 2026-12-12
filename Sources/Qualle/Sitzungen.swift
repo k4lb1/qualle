@@ -1,6 +1,6 @@
 import Foundation
 
-/// Eingabe, die Claude Code der Statuszeile gibt; statusline.sh legt sie als /tmp/oktopus-<sid>.json ab.
+/// Eingabe, die Claude Code der Statuszeile gibt; statusline.sh legt sie als /tmp/qualle-<sid>.json ab.
 struct Statuszeile: Decodable {
     struct Modell: Decodable { let display_name: String? }
     struct Aufwand: Decodable { let level: String? }
@@ -212,8 +212,8 @@ enum Sitzungen {
         var offen = Set<String>()
         let iPhoneVerbunden = fm.fileExists(atPath: "/tmp/rc-verbunden")
 
-        for name in namen where name.hasPrefix("oktopus-") {
-            let rest = String(name.dropFirst("oktopus-".count))
+        for name in namen where name.hasPrefix("qualle-") {
+            let rest = String(name.dropFirst("qualle-".count))
             let pfad = "/tmp/" + name
             if rest.hasSuffix(".json") {
                 let id = String(rest.dropLast(".json".count))

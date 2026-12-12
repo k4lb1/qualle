@@ -1,5 +1,5 @@
 // Renders every gesture as an animated GIF for the README. Build it as main.swift together with Figur.swift:
-// cp scripts/gesten.swift /tmp/main.swift && swiftc /tmp/main.swift Sources/Oktopus/Figur.swift -o /tmp/gesten && /tmp/gesten docs/gestures.gif
+// cp scripts/gesten.swift /tmp/main.swift && swiftc /tmp/main.swift Sources/Qualle/Figur.swift -o /tmp/gesten && /tmp/gesten docs/gestures.gif
 import AppKit
 import ImageIO
 import UniformTypeIdentifiers
@@ -18,7 +18,7 @@ let datei = CGImageDestinationCreateWithURL(ziel as CFURL, UTType.gif.identifier
 CGImageDestinationSetProperties(datei, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
 
 for bild in 0..<bilder {
-    setenv("OKTOPUS_JETZT", String(start + bild), 1)
+    setenv("QUALLE_JETZT", String(start + bild), 1)
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: breite, pixelsHigh: hoehe, bitsPerSample: 8,
                                samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
                                bytesPerRow: 0, bitsPerPixel: 0)!

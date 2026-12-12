@@ -51,7 +51,7 @@ private let gesten = [
     Geste(zustand: "fragt", titel: t("Fragt um Erlaubnis", "Asking for permission"), text: t("Winkt mit dem rechten Arm und klopft an die Notch. Claude braucht deine Freigabe.", "Waves the right arm and knocks on the notch. Claude needs your approval.")),
     Geste(zustand: "fertig", titel: t("Fertig", "Done"), text: t("Beide Arme oben. Bleibt so, bis du die Notch aufklappst oder weiterschreibst.", "Both arms up. Stays that way until you open the notch or reply.")),
     Geste(zustand: "fehler", titel: t("Fehler", "Error"), text: t("Kreuzaugen und Tinte. Ein Befehl oder die Anfrage ist fehlgeschlagen.", "Crossed eyes and ink. A command or the request failed.")),
-    Geste(zustand: "denkt", helfer: 1, titel: t("Mit Helfern", "With helpers"), text: t("Ein kleiner Oktopus daneben. Unteragenten arbeiten mit.", "A small octopus beside it. Subagents are helping.")),
+    Geste(zustand: "denkt", helfer: 1, titel: t("Mit Helfern", "With helpers"), text: t("Eine kleine Qualle daneben. Unteragenten arbeiten mit.", "A small jellyfish beside it. Subagents are helping.")),
     Geste(zustand: "schlaeft", titel: t("Schläft", "Asleep"), text: t("Keine Claude-Code-Sitzung offen.", "No Claude Code session open.")),
 ]
 
@@ -111,7 +111,7 @@ struct EinstellungsAnsicht: View {
             Section(t("Einrichtung", "Setup")) {
                 Text(t("Die Notch-App liest, was die Statuszeile und die Hooks von Claude Code schreiben. Beides wird einmalig eingerichtet, wie in der README beschrieben.", "The notch app reads what the Claude Code status line and hooks write. Both are set up once, as described in the README."))
                     .foregroundStyle(.secondary)
-                Link(t("Anleitung auf GitHub", "Setup guide on GitHub"), destination: URL(string: "https://github.com/k4lb1/oktopus#install")!)
+                Link(t("Anleitung auf GitHub", "Setup guide on GitHub"), destination: URL(string: "https://github.com/k4lb1/qualle#install")!)
             }
         }
         .formStyle(.grouped)
@@ -139,7 +139,7 @@ final class EinstellungsFenster {
     func zeigen() {
         if fenster == nil {
             let f = NSWindow(contentViewController: NSHostingController(rootView: EinstellungsAnsicht()))
-            f.title = "Oktopus"
+            f.title = "Qualle"
             f.styleMask = [.titled, .closable]
             f.isReleasedWhenClosed = false
             f.center()

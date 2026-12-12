@@ -1,9 +1,9 @@
 #!/bin/bash
-# Schreibt den Oktopus-Zustand für die Statuszeile: oktopus-hook.sh <zustand>
+# Schreibt den Quallen-Zustand für die Statuszeile: qualle-hook.sh <zustand>
 # Liest die Hook-Eingabe von stdin; kein jq, damit es bei jedem Tool schnell bleibt.
 in=$(cat)
 [[ $in =~ \"session_id\"[[:space:]]*:[[:space:]]*\"([^\"]+)\" ]] || exit 0
-f="/tmp/oktopus-${BASH_REMATCH[1]}"
+f="/tmp/qualle-${BASH_REMATCH[1]}"
 case $1 in
   ende)
     rm -rf "$f" "$f.helfer" "$f.json" ;;

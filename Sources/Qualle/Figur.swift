@@ -15,7 +15,7 @@ struct Pixelbild: Equatable {
 }
 
 /// Die Figur kommt aus statusline.sh, damit Animationen nur an einer Stelle gepflegt werden:
-/// Jede der ersten 15 Zellen der sechs Oktopus-Zeilen wird zu 2×2 Pixeln.
+/// Jede der ersten 15 Zellen der sechs Quallen-Zeilen wird zu 2×2 Pixeln.
 enum Figur {
     static let skript = FileManager.default.homeDirectoryForCurrentUser
         .appendingPathComponent(".claude/statusline.sh").path
@@ -25,9 +25,9 @@ enum Figur {
         prozess.executableURL = URL(fileURLWithPath: "/bin/bash")
         prozess.arguments = [skript]
         var umgebung = ProcessInfo.processInfo.environment
-        umgebung["OKTOPUS_APP"] = "1"
-        umgebung["OKTOPUS_ZUSTAND"] = zustand
-        if helfer > 0 { umgebung["OKTOPUS_HELFER"] = String(helfer) }
+        umgebung["QUALLE_APP"] = "1"
+        umgebung["QUALLE_ZUSTAND"] = zustand
+        if helfer > 0 { umgebung["QUALLE_HELFER"] = String(helfer) }
         prozess.environment = umgebung
         let ein = Pipe(), aus = Pipe()
         prozess.standardInput = ein

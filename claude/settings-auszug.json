@@ -11,7 +11,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh hoert",
+            "command": "~/.claude/qualle-hook.sh hoert",
             "timeout": 5
           }
         ]
@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh tool",
+            "command": "~/.claude/qualle-hook.sh tool",
             "timeout": 5
           }
         ]
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh denkt",
+            "command": "~/.claude/qualle-hook.sh denkt",
             "timeout": 5
           }
         ]
@@ -47,7 +47,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh fehler",
+            "command": "~/.claude/qualle-hook.sh fehler",
             "timeout": 5
           }
         ]
@@ -59,7 +59,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh fragt",
+            "command": "~/.claude/qualle-hook.sh fragt",
             "timeout": 5
           }
         ]
@@ -71,7 +71,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh fragt",
+            "command": "~/.claude/qualle-hook.sh fragt",
             "timeout": 5
           }
         ]
@@ -81,7 +81,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh wartet",
+            "command": "~/.claude/qualle-hook.sh wartet",
             "timeout": 5
           }
         ]
@@ -92,7 +92,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh spricht",
+            "command": "~/.claude/qualle-hook.sh spricht",
             "timeout": 5
           }
         ]
@@ -103,7 +103,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh fertig",
+            "command": "~/.claude/qualle-hook.sh fertig",
             "timeout": 5
           }
         ]
@@ -114,7 +114,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh fehler",
+            "command": "~/.claude/qualle-hook.sh fehler",
             "timeout": 5
           }
         ]
@@ -125,7 +125,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh ende",
+            "command": "~/.claude/qualle-hook.sh ende",
             "timeout": 5
           }
         ]
@@ -136,7 +136,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh helfer+",
+            "command": "~/.claude/qualle-hook.sh helfer+",
             "timeout": 5
           }
         ]
@@ -147,7 +147,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/oktopus-hook.sh helfer-",
+            "command": "~/.claude/qualle-hook.sh helfer-",
             "timeout": 5
           }
         ]

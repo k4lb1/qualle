@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Oktopus",
+    name: "Qualle",
     platforms: [.macOS(.v15)],
     targets: [
         .executableTarget(
-            name: "Oktopus",
-            path: "Sources/Oktopus",
+            name: "Qualle",
+            path: "Sources/Qualle",
             swiftSettings: [.swiftLanguageMode(.v5)]
         )
     ]

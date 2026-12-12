@@ -1,14 +1,14 @@
 #!/bin/bash
-# Pixel-Oktopus in doppelter Größe, rechts daneben eine Infospalte.
-# Zustand aus /tmp/oktopus-<session_id> (von oktopus-hook.sh), Frame nach aktueller Sekunde,
+# Pixel-Qualle in doppelter Größe, rechts daneben eine Infospalte.
+# Zustand aus /tmp/qualle-<session_id> (von qualle-hook.sh), Frame nach aktueller Sekunde,
 # Farbe nach Kontextauslastung. Ein jq-Aufruf, ein zweiter nur bei neuen Nachrichten anderer Sitzungen.
 # Texte auf Deutsch, wenn die bevorzugte Systemsprache Deutsch ist, sonst Englisch.
 input=$(cat)
 
-# Sprache aus den Systemeinstellungen, eine Stunde zwischengespeichert; OKTOPUS_SPRACHE=de|en überschreibt
-sprache=$OKTOPUS_SPRACHE
+# Sprache aus den Systemeinstellungen, eine Stunde zwischengespeichert; QUALLE_SPRACHE=de|en überschreibt
+sprache=$QUALLE_SPRACHE
 if [[ -z $sprache ]]; then
-  sf=/tmp/oktopus-sprache
+  sf=/tmp/qualle-sprache
   if [[ -n $(find "$sf" -mmin -60 2>/dev/null) ]]; then read -r sprache < "$sf"
   else
     [[ $(defaults read -g AppleLanguages 2>/dev/null | sed -n 2p) == *\"de* ]] && sprache=de || sprache=en
@@ -50,15 +50,15 @@ IFS=$'\x1f' read -r now sid modell name pct ctx h5 h5r d7 d7r cache cache_knapp 
       .transcript_path // ""
     ] | map(tostring) | join("\u001f")' <<< "$input")
 # Eingabe für die Notch-App ablegen (nicht, wenn die App selbst zeichnen lässt)
-[[ -z $OKTOPUS_APP && -n $sid ]] && printf '%s' "$input" > "/tmp/oktopus-$sid.json"
+[[ -z $QUALLE_APP && -n $sid ]] && printf '%s' "$input" > "/tmp/qualle-$sid.json"
 # Sitzungen in der tmux-Sitzung „rc“ markieren (mit tmux-Sitzungs-ID); die Notch-App zeigt sie bei Fernzugriff grün
-[[ -z $OKTOPUS_APP && -n $sid && $TMUX == */rc,* ]] && printf '$%s' "${TMUX##*,}" > "/tmp/oktopus-$sid.rc"
+[[ -z $QUALLE_APP && -n $sid && $TMUX == */rc,* ]] && printf '$%s' "${TMUX##*,}" > "/tmp/qualle-$sid.rc"
 
 # Gespräche mit anderen Sitzungen (SendMessage) aus dem Ende des Transkripts. Zeilen „Richtung<TAB>Zeit<TAB>Uhr<TAB>Name<TAB>Text“,
-# zwischengespeichert in /tmp/oktopus-<sid>.post und nur neu gelesen, wenn sich das Transkript ändert.
+# zwischengespeichert in /tmp/qualle-<sid>.post und nur neu gelesen, wenn sich das Transkript ändert.
 post=
-if [[ -z $OKTOPUS_APP && -z $OKTOPUS_JETZT && -n $sid && -r $tp ]]; then
-  pf=/tmp/oktopus-$sid.post
+if [[ -z $QUALLE_APP && -z $QUALLE_JETZT && -n $sid && -r $tp ]]; then
+  pf=/tmp/qualle-$sid.post
   stempel=$(stat -f '%m %z' "$tp")
   alt=
   [[ -r $pf ]] && read -r alt < "$pf"
@@ -83,7 +83,7 @@ if [[ -z $OKTOPUS_APP && -z $OKTOPUS_JETZT && -n $sid && -r $tp ]]; then
     post=$(tail -n +2 "$pf")
   fi
 fi
-# Eben eingetroffene Nachricht: Oktopus schaut zur Seite, Briefblase
+# Eben eingetroffene Nachricht: Qualle schaut zur Seite, Briefblase
 post_neu=0
 if [[ -n $post ]]; then
   letzte=$(grep '^<' <<< "$post" | tail -1 | cut -f2)
@@ -91,9 +91,9 @@ if [[ -n $post ]]; then
 fi
 
 # Fester Zeitpunkt für Vorschaubilder (scripts/gesten.swift)
-[[ -n $OKTOPUS_JETZT ]] && now=$OKTOPUS_JETZT
+[[ -n $QUALLE_JETZT ]] && now=$QUALLE_JETZT
 
-f=/tmp/oktopus-$sid
+f=/tmp/qualle-$sid
 state=wartet ts=$now extra=
 [[ -n $sid && -r $f ]] && read -r state ts extra < "$f"
 age=$(( now - ts ))
@@ -111,9 +111,9 @@ if [[ -n $sid && -d $f.helfer ]]; then
   h=("$f.helfer"/*)
   [[ -e ${h[0]} ]] && helfer=${#h[@]}
 fi
-[[ -n $OKTOPUS_HELFER ]] && helfer=$OKTOPUS_HELFER
+[[ -n $QUALLE_HELFER ]] && helfer=$QUALLE_HELFER
 
-[[ -n $OKTOPUS_ZUSTAND ]] && state=$OKTOPUS_ZUSTAND
+[[ -n $QUALLE_ZUSTAND ]] && state=$QUALLE_ZUSTAND
 s=$(( now % 60 )) t=$(( now % 2 )) w=$(( now / 2 % 2 ))
 # Zufall pro Sekunde und pro 2-Sekunden-Takt, damit Blicke nicht im festen Raster kommen
 streu() { local x=$(( ($1 * 2654435761) & 0xffffffff )); x=$(( (x ^ (x >> 15)) * 2246822519 & 0xffffffff )); zr=$(( (x ^ (x >> 13)) % 100 )); }
@@ -228,7 +228,7 @@ tinte='   ' tinte2='   '
 if [[ $state == fehler ]]; then
   (( t )) && { tinte="${T}░▒ $C"; tinte2="${T}▒░▒$C"; } || { tinte="$T ░▒$C"; tinte2="${T}░▒░$C"; }
 fi
-# Helfer: kleiner grauer Oktopus links unten, solange Unteragenten laufen
+# Helfer: kleine graue Qualle links unten, solange Unteragenten laufen
 if (( helfer )) && [[ $state != fehler ]]; then
   tinte="${G}▟█▙$C" tinte2="${G}▛▛▛$C"
   (( w )) && tinte2="${G}▜▜▜$C"
@@ -279,14 +279,14 @@ if [[ -n $post ]]; then
 fi
 if (( ${#spalte[@]} )); then
   tty=$(ps -o tty= -p $PPID 2>/dev/null) tty=${tty// /}
-  breite=${OKTOPUS_BREITE:-0}
+  breite=${QUALLE_BREITE:-0}
   (( breite )) || [[ -z $tty || $tty == '??' ]] || read -r _ breite < <(stty -f "/dev/$tty" size 2>/dev/null)
   shopt -s extglob
   LC_ALL=en_US.UTF-8
   sichtbar() { local s=${1//$'\e'\[*([0-9;])m/}; n=${#s}; }
   lang=0
   for z in "${zeilen[@]}"; do sichtbar "$z"; (( n > lang )) && lang=$n; done
-  # Oktopus 15 + 2 Abstand, Trenner 3, Rand 2
+  # Qualle 15 + 2 Abstand, Trenner 3, Rand 2
   platz=$(( ${breite:-0} - 17 - lang - 5 ))
   if (( platz >= 24 )); then
     for (( k = 0; k < ${#spalte[@]}; k++ )); do

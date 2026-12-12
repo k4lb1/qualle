@@ -107,7 +107,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var fenster: NotchFenster!
     private var takt: Timer?
     private var maus: Timer?
-    private let hintergrund = DispatchQueue(label: "oktopus.figur")
+    private let hintergrund = DispatchQueue(label: "qualle.figur")
     private var rendertGerade = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -341,7 +341,7 @@ struct NotchAnsicht: View {
         }
     }
 
-    /// Alle offenen Sitzungen untereinander, jede mit eigenem Oktopus, die von Tentakel abgesetzt darunter;
+    /// Alle offenen Sitzungen untereinander, jede mit eigener Qualle, die von Tentakel abgesetzt darunter;
     /// Limits gelten fürs Konto und stehen einmal oben
     private func aufgeklappt(_ g: Geometrie) -> some View {
         let liste = modell.liste

@@ -1,5 +1,5 @@
 // Renders the app icon (1024 px, macOS grid) from the "done" pose. Build it as main.swift together with Figur.swift:
-// cp scripts/icon.swift /tmp/main.swift && swiftc /tmp/main.swift Sources/Oktopus/Figur.swift -o /tmp/icon && /tmp/icon icon.png
+// cp scripts/icon.swift /tmp/main.swift && swiftc /tmp/main.swift Sources/Qualle/Figur.swift -o /tmp/icon && /tmp/icon icon.png
 import AppKit
 
 let bild = Figur.rendern(json: nil, zustand: "fertig")!
